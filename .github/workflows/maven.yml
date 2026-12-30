@@ -2,7 +2,8 @@ name: build-test
 
 on:
   push:
-    branches: [ "main", "ci/**" ]
+    branches: [ "main", "ci/**", "build/spring7-boot4-matrix" ]
+  workflow_dispatch:
   pull_request:
     branches: [ "main" ]
 
@@ -16,6 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         java: [17, 21, 25]
+        boot: ["4.1.4", "4.2.1"]
 
     steps:
     - uses: actions/checkout@v5
@@ -26,6 +28,18 @@ jobs:
         distribution: 'temurin'
         cache: maven
     - name: Build and test with Maven
-      run: mvn -B -ntp verify -DfailIfNoTests=true
-    - name: list artifact
-      run: ls -laR target
+      run: mvn -B -ntp -Dspring-boot.version=${{ matrix.boot }} verify -DfailIfNoTests=true
+    - name: Run the executable JAR
+      run: |
+        java -jar target/egovframe-boot-sample-*.jar --server.address=127.0.0.1 &
+        pid=$!
+        trap 'kill "$pid"' EXIT
+        curl -fsS --retry-connrefused --retry 30 --retry-delay 1 --max-time 20 \
+          http://127.0.0.1:8080/actuator/health -o target/health.json
+        jq -e '.status == "UP"' target/health.json
+        curl -fsS http://127.0.0.1:8080/ -o target/list.html
+        grep -F 'sample-list-table' target/list.html
+    - name: Register a post in Chrome
+      run: mvn -B -ntp -Dspring-boot.version=${{ matrix.boot }} -Dtest=EgovSampleControllerTestSelenium surefire:test
+    - name: List artifact
+      run: ls -la target/*.jar

@@ -21,7 +21,7 @@ COPY src ./src
 # 내장 HSQL DB 초기화 스크립트 (pom.xml 에서 classpath:/db/hsql 로 패키징)
 COPY DATABASE/hsql ./DATABASE/hsql
 RUN --mount=type=cache,target=/root/.m2 \
-    mvn -B -ntp -DskipTests -Dmaven.javadoc.skip=true -Dpmd.skip=true package && \
+    mvn -B -ntp package && \
     cp target/*.jar /workspace/app.jar
 
 # ---------- Runtime ----------

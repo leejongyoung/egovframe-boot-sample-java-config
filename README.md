@@ -2,8 +2,8 @@
 
 [![eGovFrame](https://img.shields.io/badge/eGovFrame-5.1.0-134F8C?labelColor=white&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzMuMjgyIDE3My4yODIiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xNzMuMjgyIDg2LjY1YzAgNDcuODQ0LTM4Ljc5NCA4Ni42MzItODYuNjQ2IDg2LjYzMkMzOC43OTkgMTczLjI4MiAwIDEzNC40OTQgMCA4Ni42NSAwIDM4Ljc4OCAzOC43OTkgMCA4Ni42MzYgMGM0Ny44NTIgMCA4Ni42NDYgMzguNzg4IDg2LjY0NiA4Ni42NSIvPjxwYXRoIGZpbGw9IiMwMDM3NjQiIGQ9Ik0xMjcuMzg5IDgwLjU5OGMtMTMuNzkxLTkuMzY1LTMxLjQzOS01LjU0Mi00MC43MTcgOC41MzMtNy43MiAxMS43NjctMTkuNDA1IDEzLjIzNS0yMy45MDYgMTMuMjM1LTE0Ljc1MSAwLTI0LjgyNC0xMC4zNjctMjcuODE4LTIxLjA5NWgtLjAxYy0uMDM5LS4xMDgtLjA1OS0uMi0uMDktLjMwNy0uMDI1LS4xMi0uMDU2LS4yMzMtLjA4OS0uMzY2LTEuMTc3LTQuNDY3LTEuNDY3LTYuNjA5LTEuNDY3LTExLjM2OCAwLTI1LjY1IDI2LjMyMS01NC4yMTMgNjQuMjE1LTU0LjIxMyAzOC44MjkgMCA2MS4wNSAyOS41NDUgNjYuNzggNDUuOTc5LS4xMDctLjI5NS0uMjA5LS41ODEtLjI5MS0uODc3LTExLjAxNS0zMi4xMjUtNDEuNDc0LTU1LjIxNi03Ny4zNTctNTUuMjE2LTQ1LjEzIDAtODEuNzI5IDM2LjU5LTgxLjcyOSA4MS43MzkgMCA0MC4zNTEgMjkuMTA4IDc0Ljg5MSA2OS40NzkgNzQuODkxIDMyLjE5NyAwIDUzLjg0Mi0xOC4wNTIgNjMuNzU3LTQyLjkzIDUuNDUtMTMuNjE0IDEuNTk1LTI5LjYwNS0xMC43NTctMzguMDA1Ii8%2BPHBhdGggZmlsbD0iI2U0MDMyZSIgZD0iTTE2NC43ODggNjIuNTg5Yy00Ljc3Ny0xNi4wMjYtMjcuMTUzLTQ3LjU3MS02Ny4yODItNDcuNTcxLTM3Ljg5NCAwLTY0LjIxNCAyOC41NjMtNjQuMjE0IDU0LjIxMiAwIDQuNzU5LjI5IDYuOTAxIDEuNDY2IDExLjM2OC0uNDg5LTEuOTUxLS43NC0zLjkwOC0uNzQtNS44MjMgMC0yNi43MjEgMjYuNzQxLTQ1LjIyNyA1NC4yNDgtNDUuMjI3IDM3LjIxOCAwIDY3LjM4OCAzMC4xNzQgNjcuMzg4IDY3LjM5IDAgMjkuMTczLTE2Ljc4NSA1NC40MzctNDEuMTc5IDY2LjU2NXYuMDIzYzMxLjQ1NS0xMS4zOTEgNTMuOTA4LTQxLjUxMiA1My45MDgtNzYuODg0IDAtOC4zNzgtMS4xMjctMTUuNzU5LTMuNTk1LTI0LjA1MyIvPjwvc3ZnPg%3D%3D)](https://www.egovframe.go.kr)
 [![Java](https://img.shields.io/badge/Java-17-007396?logo=openjdk&logoColor=white)](https://openjdk.org/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.16-F2F4F9?logo=spring-boot)](https://spring.io/projects/spring-boot)
-[![Spring Framework](https://img.shields.io/badge/Spring%20Framework-6.2.19--egov.2-6DB33F?logo=spring&logoColor=white)](https://spring.io/projects/spring-framework)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.1-F2F4F9?logo=spring-boot)](https://spring.io/projects/spring-boot)
+[![Spring Framework](https://img.shields.io/badge/Spring%20Framework-7.1.1-6DB33F?logo=spring&logoColor=white)](https://spring.io/projects/spring-framework)
 [![KRDS](https://img.shields.io/badge/KRDS-HTML%20Component%20Kit-256EF4)](https://github.com/KRDS-uiux/krds-uiux)
 [![jQuery](https://img.shields.io/badge/jQuery-3.7.1-0769AD?logo=jquery&logoColor=white)](https://jquery.com/)
 [![maven](https://img.shields.io/badge/Maven-C71A36?logo=apache-maven&logoColor=white)](https://maven.apache.org/)
@@ -16,12 +16,12 @@
 | 항목 | 버전 |
 | :--- | :--- |
 | JDK | 17 |
-| Jakarta EE | 10 |
-| Servlet | 6.0 (내장 Tomcat 10.1) |
+| Jakarta EE | 11 |
+| Servlet | 6.1 (내장 Tomcat 11) |
 | WAS | 내장 Tomcat (Spring Boot) |
-| Spring Framework | 6.2.19-egov.2 |
-| Spring Boot | 3.5.16 |
-| eGovFrame Parent | egovframe-boot-starter-parent 5.1.0 |
+| Spring Framework | 7.1.1 (기본) / 7.0.12 |
+| Spring Boot | 4.2.1 (기본) / 4.1.4 |
+| eGovFrame 실행환경 | 5.1.0 |
 | View | Thymeleaf |
 | UI | KRDS HTML Component Kit / jQuery 3.7.1 |
 | DB | HSQLDB 2.7.4 (내장 메모리 DB, 기동 시 `DATABASE/hsql` 의 DDL · 데이터 실행) |
@@ -89,12 +89,16 @@ curl -s http://localhost:8080/actuator/health
 
 ## 빌드 및 테스트
 
+이 포크에서는 JDK 17·21·25에서 Java 17 대상으로 빌드합니다. Spring Boot 4 조합은 공식 지원을 뜻하지 않습니다.
+
 ```bash
-mvn clean package
+mvn -B -ntp -Dspring-boot.version=4.2.1 verify
+mvn -B -ntp -Dspring-boot.version=4.1.4 verify
 ```
 
 - 빌드 결과물 : `target/egovframe-boot-sample-5.1.0.jar`
-- 단위 테스트(VO · 서비스 · 매퍼 · MockMvc · 보안 · 페이지네이션)가 패키징 시 함께 실행됩니다. 생략하려면 `-DskipTests` 를 사용합니다.
+- 단위 테스트(VO · 서비스 · 매퍼 · MockMvc · 보안 · 페이지네이션)가 패키징 시 함께 실행됩니다.
+- CI에서는 실행 JAR의 헬스체크와 목록을 확인하고, 별도로 Chrome에서 게시글 등록을 테스트합니다.
 
 ## 주요 설정
 
