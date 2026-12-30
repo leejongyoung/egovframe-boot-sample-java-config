@@ -20,7 +20,7 @@ jobs:
     steps:
     - uses: actions/checkout@v5
       with:
-        ref: 471b28c7dc1508db4921381514ed9df711131fec
+        ref: 2122729bad1fd78e9641a6a00dd5fefe558efab9
         persist-credentials: false
     - name: Set up JDK ${{ matrix.java }}
       uses: actions/setup-java@v5
@@ -30,18 +30,10 @@ jobs:
         cache: maven
     - name: Build and test with Maven
       run: mvn -B -ntp verify -DfailIfNoTests=true
-    - name: Serve the same executable JAR on Temurin 17, 21 and 25
+    - name: Check Chrome registration and redirect
       run: |
-        jar=$(realpath target/egovframe-boot-sample-[0-9]*.jar | grep -vE '(-javadoc|-sources)\.jar$')
-        for jdk in 17 21 25; do
-          docker run -d --name sample -p 127.0.0.1:8080:8080 \
-            -v "$jar:/app.jar:ro" "eclipse-temurin:$jdk-jdk" java -jar /app.jar
-          curl --retry 10 --retry-all-errors --retry-delay 3 -fsS --max-time 45 \
-            http://127.0.0.1:8080/ -o page.html
-          grep -Eq 'SAMPLE-[0-9]{5}' page.html
-          grep -Fq 'Runtime Environment' page.html
-          echo "Build ${{ matrix.java }} -> runtime $jdk: sample data rendered"
-          docker rm -f sample
-        done
-    - if: failure()
-      run: docker logs sample
+        mvn -B -ntp -Dtest=EgovSampleControllerTestSelenium \
+          -Dserver.tomcat.accesslog.enabled=true \
+          -Dserver.tomcat.accesslog.directory="$RUNNER_TEMP/registration" \
+          '-Dserver.tomcat.accesslog.pattern=%m %s' test
+        grep -A1 '^POST 302' "$RUNNER_TEMP"/registration/access_log*.log | grep -Fx 'GET 200'
